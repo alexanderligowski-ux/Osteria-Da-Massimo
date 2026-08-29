@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/galerie", "destination": "/galerie.html" },
+    { "source": "/galerie/", "destination": "/galerie.html" }
+  ]
+}

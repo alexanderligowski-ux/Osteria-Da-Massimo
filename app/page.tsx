@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";\nimport PosterGallery from "../components/PosterGallery";
 
 type Language = "it" | "de";
 
@@ -286,7 +286,7 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
-  const activeLabel = c.navLabels[activeSlide] ?? c.navLabels[0];
+  if (galleryMode) return <PosterGallery />;\n\n  const activeLabel = c.navLabels[activeSlide] ?? c.navLabels[0];
   const number = String(activeSlide + 1).padStart(2, "0");
   const atEnd = activeSlide === totalSlides - 1;
   const move = () => {

@@ -258,7 +258,14 @@ function SlideHeader({ count, label }: { count: string; label: string }) {
 export default function Home() {
   const [language, setLanguage] = useState<Language>("it");
   const [activeSlide, setActiveSlide] = useState(0);
+  const [galleryMode, setGalleryMode] = useState(false);
   const c = copy[language];
+
+  useEffect(() => {
+    try {
+      setGalleryMode(new URLSearchParams(window.location.search).get("view") === "galerie");
+    } catch {}
+  }, []);
 
   useEffect(() => {
     try {
